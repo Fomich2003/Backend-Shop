@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express")
 const mongoose = require("mongoose")
 const cors = require("cors")
@@ -13,7 +14,7 @@ const app = express()
 const path = require("path")
 
 async function main() {
-	await mongoose.connect("mongodb+srv://HACKER228:fomka111@dimasdisk.4uvhh.mongodb.net/Shop")
+	await mongoose.connect(process.env.DB)
 }
 
 app.use(express.json())
